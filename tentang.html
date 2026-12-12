@@ -16,23 +16,23 @@
   <nav class="wrap">
     <a href="index.html" class="logo">SERGIO<span>.</span>ALVIN</a>
     <ul class="links">
-      <li><a href="index.html">Beranda</a></li>
-      <li><a href="tentang.html" class="active">Tentang</a></li>
-      <li><a href="projek.html">Projek</a></li>
-      <li><a href="kontak.html">Kontak</a></li>
+      <li><a href="index.html" data-i18n="nav.home">Beranda</a></li>
+      <li><a href="tentang.html" class="active" data-i18n="nav.about">Tentang</a></li>
+      <li><a href="projek.html" data-i18n="nav.projects">Projek</a></li>
+      <li><a href="kontak.html" data-i18n="nav.contact">Kontak</a></li>
     </ul>
   </nav>
 </header>
 
 <main class="page">
   <div class="wrap">
-    <div class="eyebrow rv">// tentang saya</div>
-    <h2 class="rv">Siapa Saya</h2>
+    <div class="eyebrow rv" data-i18n="ab.eyebrow">// tentang saya</div>
+    <h2 class="rv" data-i18n="ab.title">Siapa Saya</h2>
 
     <div class="about-grid">
       <div class="rv">
-        <p>Halo, saya Sergio Alvin (林宇佑). Saya antusias membangun aplikasi web, game interaktif, dan prototipe berbasis computer vision serta pemrograman.</p>
-        <p style="margin-top:16px">Saya terbiasa mengerjakan projek mulai dari perancangan antarmuka hingga logika aplikasi dan integrasi aset. Saya terus mengasah keterampilan software development, desain antarmuka, dan pengembangan game untuk portofolio maupun projek nyata.</p>
+        <p data-i18n="ab.p1">Halo, saya Sergio Alvin (林宇佑). Saya antusias membangun aplikasi web, game interaktif, dan prototipe berbasis computer vision serta pemrograman.</p>
+        <p style="margin-top:16px" data-i18n="ab.p2">Saya terbiasa mengerjakan projek mulai dari perancangan antarmuka hingga logika aplikasi dan integrasi aset. Saya terus mengasah keterampilan software development, desain antarmuka, dan pengembangan game untuk portofolio maupun projek nyata.</p>
         <div class="chips">
           <span class="chip">Web Developer</span>
           <span class="chip">Game Developer</span>
@@ -41,18 +41,24 @@
           <span class="chip">Computer Vision</span>
         </div>
         <div class="cta" style="margin-top:32px">
-          <a href="projek.html" class="btn primary">Lihat Projek Saya &rarr;</a>
-          <a href="kontak.html" class="btn ghost">Hubungi Saya</a>
+          <a href="projek.html" class="btn primary" data-i18n="ab.btn1">Lihat Projek Saya &rarr;</a>
+          <a href="kontak.html" class="btn ghost" data-i18n="ab.btn2">Hubungi Saya</a>
         </div>
       </div>
 
-      <div class="panel rv">
-        <h3>KEAHLIAN</h3>
-        <div class="skills">
-          <div class="skill"><b>WEB DEVELOPMENT</b><div class="bar"><i style="width:80%"></i></div></div>
-          <div class="skill"><b>GAME &amp; INTERACTIVE</b><div class="bar"><i style="width:85%"></i></div></div>
-          <div class="skill"><b>UI / UX DESIGN</b><div class="bar"><i style="width:72%"></i></div></div>
-          <div class="skill"><b>COMPUTER VISION</b><div class="bar"><i style="width:60%"></i></div></div>
+      <div class="rv">
+        <div class="panel">
+          <h3 data-i18n="ab.skills">KEAHLIAN</h3>
+          <div class="skills">
+            <div class="skill"><b data-i18n="s1">WEB DEVELOPMENT</b><div class="bar"><i style="width:80%"></i></div></div>
+            <div class="skill"><b data-i18n="s2">GAME &amp; INTERACTIVE</b><div class="bar"><i style="width:85%"></i></div></div>
+            <div class="skill"><b data-i18n="s3">UI / UX DESIGN</b><div class="bar"><i style="width:72%"></i></div></div>
+            <div class="skill"><b data-i18n="s4">COMPUTER VISION</b><div class="bar"><i style="width:60%"></i></div></div>
+          </div>
+        </div>
+        <div class="panel edu">
+          <h3 data-i18n="edu.title">PENDIDIKAN</h3>
+          <p data-i18n="edu.text">SMK, jurusan Pengembangan Perangkat Lunak dan Gim (PPLG)</p>
         </div>
       </div>
     </div>

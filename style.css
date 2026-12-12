@@ -198,3 +198,64 @@ footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:.86rem
   *{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
 }
+
+/* ===== Versi 2: efek & fitur baru ===== */
+#fx{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;background:linear-gradient(90deg,var(--purple),var(--blue));box-shadow:var(--glow-b)}
+.cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--blue);border-radius:50%;pointer-events:none;z-index:70;box-shadow:var(--glow-b),inset 0 0 10px rgba(56,189,248,.35);opacity:0;transition:width .25s,height .25s,margin .25s,border-color .25s,opacity .3s}
+.cursor.on{opacity:1}
+.cursor.big{width:58px;height:58px;margin:-29px 0 0 -29px;border-color:var(--purple);box-shadow:var(--glow-p)}
+
+/* transisi halaman */
+.pt{position:fixed;inset:0;z-index:80;pointer-events:none;background:linear-gradient(90deg,#06040f,#14092e 70%,#06040f);transform:translateX(-101%)}
+.pt::after{content:"";position:absolute;top:0;bottom:0;right:0;width:3px;background:linear-gradient(var(--purple),var(--blue));box-shadow:var(--glow-p),var(--glow-b)}
+.pt.go{transform:translateX(0);transition:transform .38s cubic-bezier(.7,0,.3,1)}
+main{animation:pgIn .7s ease both}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* kilau mengikuti kursor pada kartu */
+.card::after,.menu a::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;z-index:5;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(168,85,247,.22),transparent 45%)}
+.card:hover::after,.menu a:hover::after{opacity:1}
+
+/* nav + saklar bahasa */
+.navr{display:flex;align-items:center}
+.lang{display:flex;gap:4px;margin-left:22px;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(168,85,247,.07)}
+.lang button{font:600 .72rem var(--body);letter-spacing:.06em;color:var(--muted);background:none;border:0;padding:5px 10px;border-radius:999px;cursor:pointer;transition:.25s}
+.lang button:hover{color:#fff}
+.lang button.on{color:#fff;background:linear-gradient(95deg,var(--violet),var(--indigo));box-shadow:0 0 12px rgba(124,58,237,.6)}
+
+/* filter projek */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.flt{font:600 .84rem var(--body);padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(168,85,247,.08);color:var(--muted);cursor:pointer;transition:.25s}
+.flt:hover{color:#fff;border-color:var(--purple)}
+.flt.on{color:#fff;border-color:var(--blue);background:rgba(56,189,248,.12);box-shadow:inset 0 0 12px rgba(56,189,248,.2),0 0 14px rgba(56,189,248,.25)}
+.filters + .grid{margin-top:30px}
+
+/* panel pendidikan */
+.edu{margin-top:20px}
+.edu p{color:var(--text);font-size:.95rem}
+
+/* formulir kontak */
+.form{margin-top:26px;display:grid;gap:18px;text-align:left}
+.form h3{font-family:var(--head);font-size:1rem;letter-spacing:.12em;color:var(--blue)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field label{display:block;font-family:var(--head);font-size:.7rem;letter-spacing:.16em;color:var(--blue);margin-bottom:6px}
+.field input,.field textarea{width:100%;background:rgba(6,4,15,.7);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--text);font:inherit;transition:.25s}
+.field input:focus,.field textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(56,189,248,.18),var(--glow-b)}
+.field textarea{min-height:140px;resize:vertical}
+button.btn{border:0;font-family:inherit}
+.form .btn{justify-self:start}
+.note{font-size:.8rem;color:var(--muted)}
+.form-wrap{margin-top:26px}
+
+@media(max-width:640px){
+  .row2{grid-template-columns:1fr}
+  nav{flex-wrap:wrap;height:auto;padding:8px 0;justify-content:center;gap:6px}
+  .navr{flex-direction:column;gap:8px}
+  .lang{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+  main{animation:none}
+  .pt{display:none}
+}

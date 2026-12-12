@@ -16,23 +16,23 @@
   <nav class="wrap">
     <a href="index.html" class="logo">SERGIO<span>.</span>ALVIN</a>
     <ul class="links">
-      <li><a href="index.html">Beranda</a></li>
-      <li><a href="tentang.html">Tentang</a></li>
-      <li><a href="projek.html">Projek</a></li>
-      <li><a href="kontak.html" class="active">Kontak</a></li>
+      <li><a href="index.html" data-i18n="nav.home">Beranda</a></li>
+      <li><a href="tentang.html" data-i18n="nav.about">Tentang</a></li>
+      <li><a href="projek.html" data-i18n="nav.projects">Projek</a></li>
+      <li><a href="kontak.html" class="active" data-i18n="nav.contact">Kontak</a></li>
     </ul>
   </nav>
 </header>
 
 <main class="page">
   <div class="wrap">
-    <div class="eyebrow rv">// hubungi saya</div>
-    <h2 class="rv">Mari Terhubung</h2>
+    <div class="eyebrow rv" data-i18n="ct.eyebrow">// hubungi saya</div>
+    <h2 class="rv" data-i18n="ct.title">Mari Terhubung</h2>
 
     <div class="contact-box rv">
-      <p>Tertarik berkolaborasi atau ingin ngobrol soal projek? Kirim pesan lewat email atau lihat kode-kode saya di GitHub.</p>
+      <p data-i18n="ct.p">Tertarik berkolaborasi atau ingin ngobrol soal projek? Kirim pesan lewat formulir di bawah atau lihat kode-kode saya di GitHub.</p>
       <div class="cta">
-        <a class="btn primary" href="mailto:sergioalvin1234@gmail.com">&#9993; Kirim Email</a>
+        <a class="btn primary" href="mailto:sergioalvin1234@gmail.com" data-i18n="ct.btnEmail">&#9993; Kirim Email</a>
         <a class="btn ghost" href="https://github.com/sergioalvin1234-web" target="_blank" rel="noopener">GitHub &#8599;</a>
       </div>
     </div>
@@ -40,6 +40,28 @@
     <div class="info">
       <div class="panel rv"><small>EMAIL</small><p><a href="mailto:sergioalvin1234@gmail.com">sergioalvin1234@gmail.com</a></p></div>
       <div class="panel rv"><small>GITHUB</small><p><a href="https://github.com/sergioalvin1234-web" target="_blank" rel="noopener">github.com/sergioalvin1234-web</a></p></div>
+    </div>
+
+    <div class="form-wrap rv">
+      <form class="panel form" id="contactForm">
+        <h3 data-i18n="ct.form">KIRIM PESAN</h3>
+        <div class="row2">
+          <div class="field">
+            <label for="f-name" data-i18n="ct.name">NAMA</label>
+            <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="Nama kamu" data-i18n-ph="ct.phName">
+          </div>
+          <div class="field">
+            <label for="f-email" data-i18n="ct.email">EMAIL</label>
+            <input id="f-email" name="email" type="email" required autocomplete="email" placeholder="email@contoh.com" data-i18n-ph="ct.phEmail">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-msg" data-i18n="ct.msg">PESAN</label>
+          <textarea id="f-msg" name="message" required placeholder="Tulis pesanmu di sini..." data-i18n-ph="ct.phMsg"></textarea>
+        </div>
+        <button type="submit" class="btn primary" data-i18n="ct.send">Kirim Pesan &#10148;</button>
+        <p class="note" data-i18n="ct.note">Tombol ini membuka aplikasi email kamu dengan pesan yang sudah terisi.</p>
+      </form>
     </div>
   </div>
 </main>

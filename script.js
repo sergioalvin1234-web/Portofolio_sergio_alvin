@@ -162,6 +162,26 @@ flts.forEach(b => b.addEventListener('click', () => {
   });
 }));
 
+/* ---------- Efek ripple saat tombol ditekan ---------- */
+document.addEventListener('click', e => {
+  if (reduce || e.detail === 0) return;
+  const source = e.target instanceof Element ? e.target : e.target.parentElement;
+  const target = source && source.closest('.btn, .flt, .lang button');
+  if (!target) return;
+
+  const bounds = target.getBoundingClientRect();
+  const diameter = Math.max(bounds.width, bounds.height) * 2;
+  const ripple = document.createElement('span');
+  ripple.className = 'ripple';
+  ripple.setAttribute('aria-hidden', 'true');
+  ripple.style.width = diameter + 'px';
+  ripple.style.height = diameter + 'px';
+  ripple.style.left = (e.clientX - bounds.left - diameter / 2) + 'px';
+  ripple.style.top = (e.clientY - bounds.top - diameter / 2) + 'px';
+  target.appendChild(ripple);
+  ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+});
+
 /* ---------- Formulir kontak (membuka aplikasi email) ---------- */
 const form = document.getElementById('contactForm');
 if (form) {
@@ -176,7 +196,7 @@ if (form) {
 
 /* ---------- Kartu 3D tilt + kilau ---------- */
 if (fine && !reduce) {
-  document.querySelectorAll('.card, .menu a').forEach(el => {
+  document.querySelectorAll('.card, .menu a, .portrait-shot').forEach(el => {
     el.addEventListener('mousemove', e => {
       const b = el.getBoundingClientRect();
       const x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;

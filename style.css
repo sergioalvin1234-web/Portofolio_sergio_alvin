@@ -78,9 +78,56 @@ nav{display:flex;align-items:center;justify-content:space-between;height:64px}
 @keyframes pulse{50%{opacity:.3}}
 h1{font-family:var(--head);font-weight:900;line-height:1.08;font-size:clamp(2.4rem,7vw,4.8rem);margin:22px 0 8px;letter-spacing:.02em}
 h1 .grad{
-  background:linear-gradient(95deg,var(--purple),var(--indigo) 55%,var(--blue));
+  display:inline-block;
+  position:relative;
+  cursor:default;
+  overflow:hidden;
+  background:linear-gradient(100deg,var(--purple),var(--blue) 38%,#e879f9 54%,var(--indigo) 72%,var(--purple));
+  background-size:240% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 18px rgba(124,58,237,.55));
+  filter:drop-shadow(0 0 14px rgba(124,58,237,.48));
+  animation:nameEnter .85s cubic-bezier(.2,.75,.25,1) both,nameGradient 5s linear infinite,nameGlow 3.2s ease-in-out infinite;
+  text-shadow:none;
+  transform-origin:left center;
+  transition:filter .25s,transform .35s cubic-bezier(.2,.75,.25,1),letter-spacing .35s;
+}
+h1 .grad::after{
+  content:"";
+  position:absolute;
+  inset:-15% auto -15% -45%;
+  width:28%;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);
+  transform:skewX(-18deg) translateX(-180%);
+  mix-blend-mode:screen;
+  opacity:0;
+}
+h1 .grad:hover{
+  filter:drop-shadow(0 0 20px rgba(168,85,247,.78)) drop-shadow(0 0 16px rgba(56,189,248,.52));
+  transform:translateY(-4px) rotateX(5deg) rotateY(-4deg) scale(1.018);
+  letter-spacing:.035em;
+  animation-name:nameGradient,nameGlow;
+  animation-duration:5s,1.8s;
+}
+h1 .grad:hover::after{
+  opacity:.55;
+  animation:nameShine .85s ease-out;
+}
+@keyframes nameGradient{
+  0%{background-position:0% 50%}
+  100%{background-position:240% 50%}
+}
+@keyframes nameGlow{
+  0%,100%{filter:drop-shadow(0 0 12px rgba(124,58,237,.42)) drop-shadow(0 0 8px rgba(56,189,248,.12))}
+  50%{filter:drop-shadow(0 0 22px rgba(168,85,247,.72)) drop-shadow(0 0 16px rgba(56,189,248,.38))}
+}
+@keyframes nameShine{
+  0%{transform:skewX(-18deg) translateX(-180%)}
+  100%{transform:skewX(-18deg) translateX(780%)}
+}
+@keyframes nameEnter{
+  from{opacity:0;transform:translateY(24px);filter:blur(8px)}
+  to{opacity:1;transform:none;filter:blur(0)}
 }
 .cn{font-size:1.1rem;color:var(--muted);letter-spacing:.35em;margin-bottom:18px}
 .role{font-family:var(--head);font-size:clamp(1rem,2.4vw,1.35rem);min-height:2em}

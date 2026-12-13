@@ -263,8 +263,21 @@ if (!reduce) {
   cv.setAttribute('aria-hidden', 'true');
   document.body.prepend(cv);
   const ctx = cv.getContext('2d');
-  let W, H, pts = [];
+  let W, H, pts = [], meteors = [];
   const mouse = { x: -999, y: -999 };
+  function createMeteor(initial = false) {
+    const angle = (Math.PI / 180) * (205 + Math.random() * 12);
+    const speed = 5 + Math.random() * 5;
+    return {
+      x: Math.random() * (W + 300) - 150,
+      y: initial ? Math.random() * H : -Math.random() * H * .35 - 40,
+      vx: Math.cos(angle) * speed,
+      vy: -Math.sin(angle) * speed,
+      length: 110 + Math.random() * 100,
+      width: 1 + Math.random() * 1.2,
+      blue: Math.random() > .35
+    };
+  }
   function size() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight;
@@ -276,9 +289,35 @@ if (!reduce) {
       vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
       c: Math.random() < .5 ? '168,85,247' : '56,189,248'
     }));
+    meteors = Array.from({ length: Math.min(7, Math.max(4, Math.floor(W / 260))) }, () => createMeteor(true));
   }
   function draw(move) {
     ctx.clearRect(0, 0, W, H);
+    for (const m of meteors) {
+      if (move) {
+        m.x += m.vx;
+        m.y += m.vy;
+        if (m.x < -m.length || m.y > H + m.length) Object.assign(m, createMeteor(false));
+      }
+
+      const speed = Math.hypot(m.vx, m.vy) || 1;
+      const tailX = m.x - (m.vx / speed) * m.length;
+      const tailY = m.y - (m.vy / speed) * m.length;
+      const color = m.blue ? '56,189,248' : '168,85,247';
+      const trail = ctx.createLinearGradient(tailX, tailY, m.x, m.y);
+      trail.addColorStop(0, `rgba(${color},0)`);
+      trail.addColorStop(.7, `rgba(${color},.18)`);
+      trail.addColorStop(1, `rgba(${color},.95)`);
+      ctx.strokeStyle = trail;
+      ctx.lineWidth = m.width;
+      ctx.shadowColor = `rgba(${color},.9)`;
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.moveTo(tailX, tailY);
+      ctx.lineTo(m.x, m.y);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+    }
     for (let i = 0; i < pts.length; i++) {
       const p = pts[i];
       if (move) {
